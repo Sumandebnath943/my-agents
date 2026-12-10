@@ -17,7 +17,7 @@ directly — nothing new is added to the agent workflows' `npm ci`.
 | `profile_context` | Suman's positioning/context block | local |
 | `memory_remember` / `memory_recall` | Save/recall durable scoped memories (semantic) | Supabase + Gemini |
 | `web_search` | Real-time web search (Tavily) | Tavily |
-| `scrape_url` | Clean LLM-ready text for a URL (Firecrawl) | Firecrawl |
+| `scrape_url` | Clean text for a URL using Firecrawl v2, with an HTML-to-text fallback | Firecrawl or the target page |
 | `telegram_send` | Send a plain-text Telegram message | Telegram |
 | `github_workflow_trigger` | Manually run an agent by workflow filename | GitHub API |
 
@@ -28,8 +28,12 @@ npm run mcp
 ```
 
 It reads the same env as the agents (from `.env` locally): `SUPABASE_URL`, `SUPABASE_KEY`,
-`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `GH_PAT`. Tools whose env is missing simply error when
-called; the server still starts.
+`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `GH_PAT`. The server still starts when credentials
+are missing. Tools that require a missing credential return an error when called.
+
+`scrape_url` uses `FIRECRAWL_API_KEY` when available and within the fleet's usage ceiling.
+If the key is missing, the ceiling is reached, or Firecrawl fails, the tool fetches the page
+directly and strips the HTML. [Shared scraper](../lib/scrape.js)
 
 ## Connect it to Claude Code
 

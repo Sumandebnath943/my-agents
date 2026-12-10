@@ -79,6 +79,11 @@ so without this a chain can quietly run shorter than it reads.
 **Storage.** Supabase (Postgres + pgvector) holds all agent state, telemetry, and the
 embedded document store used for retrieval.
 
+**Web scraping.** The Job Agent, LinkedIn Draft, Read Later, article notes, and the
+MCP `scrape_url` tool use a [shared scraper](lib/scrape.js) to turn web pages into Markdown
+with Firecrawl v2. If the key is missing, the usage ceiling has been reached, or Firecrawl
+fails, it fetches the page directly and strips the HTML. [Firecrawl v2 Scrape API](https://docs.firecrawl.dev/api-reference/endpoint/scrape)
+
 **Delivery.** Results reach the operator over Telegram and email rather than a dashboard
 that has to be checked.
 
